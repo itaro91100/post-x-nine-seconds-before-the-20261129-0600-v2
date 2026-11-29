@@ -5,3 +5,4 @@ bundle.log
 muse-usage.jsonl
 check.log
 submit.log
+*.log
