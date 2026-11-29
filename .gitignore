@@ -1,2 +1,7 @@
 out/
 run.log
+bundle.tar.gz
+bundle.log
+muse-usage.jsonl
+check.log
+submit.log
