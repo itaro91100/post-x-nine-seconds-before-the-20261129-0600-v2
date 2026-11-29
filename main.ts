@@ -43,11 +43,20 @@ function resolvePostUrl(): string {
   return "https://x.com/kenneloutis0/status/2126958538258051219";
 }
 
+// The post must be a public X status URL; fail loudly otherwise so a bad
+// POST_URL never ships as the entry.
+function assertPostUrl(url: string): void {
+  if (!/^https:\/\/(x\.com|twitter\.com)\/\w+\/status\/\d+/.test(url)) {
+    throw new Error(`not a public X status URL: ${url}`);
+  }
+}
+
 function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
   mkdirSync(outDir, { recursive: true });
 
   const postUrl = resolvePostUrl();
+  assertPostUrl(postUrl);
 
   const post = {
     url: postUrl,
